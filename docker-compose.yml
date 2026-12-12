@@ -1,0 +1,20 @@
+services:
+  db:
+    image: postgres:17-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: college
+      POSTGRES_USER: college
+      POSTGRES_PASSWORD: college_dev_password
+    ports:
+      - "5432:5432"
+    volumes:
+      - college_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U college -d college"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+volumes:
+  college_data:
