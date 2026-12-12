@@ -24,6 +24,12 @@ Requirements: Node.js 20+ and Docker with Compose.
 
 The API creates the tables and initial administrator on first startup. The database data is stored in the `college_data` Docker volume.
 
+## Host the frontend on GitHub Pages
+
+The `Deploy to GitHub Pages` workflow builds and publishes the frontend whenever changes are pushed to `main`. In the repository settings, enable Pages with **Build and deployment → Source → GitHub Actions**. The first deployment will publish the site at `https://harisragul100.github.io/College/`.
+
+GitHub Pages only hosts static files; it cannot run the Express API or PostgreSQL. Until a backend is hosted, the page displays a setup notice and sign-in is unavailable. Once the API is deployed, add a repository Actions variable named `API_BASE_URL` with the API origin (for example, `https://api.example.com`, without a trailing slash), then rerun the Pages workflow. Configure the API's `CLIENT_ORIGIN` to `https://harisragul100.github.io` and set its production database and secret environment variables.
+
 ## Production build
 
 Run `npm run build` to build the frontend. Set `DATABASE_URL`, `JWT_SECRET`, `ADMIN_EMAIL`, and `ADMIN_PASSWORD` in the server environment, then run `npm start` to start the API. Serve the built `client/dist` directory from a static web server and proxy `/api` requests to the API. Set `CLIENT_ORIGIN` to the frontend origin(s), separated by commas, when they are not served from `http://localhost:5173`.

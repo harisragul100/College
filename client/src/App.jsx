@@ -12,8 +12,16 @@ const navItems = [
   { id: "enrollments", label: "Enrollments", icon: GraduationCap },
 ];
 
+const apiBaseUrl = import.meta.env.VITE_API_URL?.trim().replace(/\/+$/, "") ?? "";
+const backendNeedsSetup = import.meta.env.PROD &&
+  window.location.hostname.endsWith(".github.io") &&
+  !apiBaseUrl;
+
 async function api(path, { token, ...options } = {}) {
-  const response = await fetch(`/api${path}`, {
+  if (backendNeedsSetup) {
+    throw new Error("Connect your backend by setting the API_BASE_URL GitHub Actions variable, then redeploy.");
+  }
+  const response = await fetch(`${apiBaseUrl}/api${path}`, {
     ...options,
     headers: {
       ...(options.body ? { "Content-Type": "application/json" } : {}),
@@ -127,6 +135,7 @@ function Login({ onLogin }) {
             <label>Email address<input type="email" placeholder="you@college.edu" autoComplete="username" required value={email} onChange={(e) => setEmail(e.target.value)} /></label>
             <label>Password<input type="password" placeholder="Enter your password" autoComplete="current-password" required value={password} onChange={(e) => setPassword(e.target.value)} /></label>
             {error && <div className="form-error" role="alert">{error}</div>}
+            {backendNeedsSetup && <div className="backend-notice">The frontend is hosted on GitHub Pages. Connect your API using the <strong>API_BASE_URL</strong> repository variable to enable sign-in.</div>}
             <button className="primary-button login-submit" disabled={loading}>{loading ? "Signing in..." : "Sign in"}<ArrowUpRight size={17} /></button>
           </form>
           <div className="secure-note"><ShieldCheck size={15} /> Secure access for college staff</div>

@@ -134,6 +134,7 @@ kbd { padding: 2px 4px; border: 1px solid #efeff3; border-radius: 4px; color: #a
 .inline-message { display: flex; align-items: center; justify-content: space-between; margin: -12px 0 17px; padding: 9px 11px; font-size: 10px; }
 .inline-message button { display: grid; place-items: center; border: 0; background: transparent; color: inherit; }
 .form-error { padding: 10px 11px; border-radius: 7px; color: #bd4d4d; background: #fff0f0; font-size: 10px; }
+.backend-notice { padding: 10px 11px; border: 1px solid #eeebfc; border-radius: 7px; color: #7365ae; background: #f7f5ff; font-size: 10px; line-height: 1.55; }
 .success-message { border-radius: 7px; color: #358b67; background: #edf8f2; }
 .success-message svg { margin-right: 7px; }
 .success-message button { margin-left: auto; }
